@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BookNest — discover your next favourite book.">
+<title>BookNest | Discover Your Next Chapter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#e87524;--orange-dark:#bd5518;--gold:#c69a32;--gold-light:#f5e8c5;--ink:#29231e;--muted:#81776d;--paper:#fffaf3;--white:#fff;--line:#f0e5d6;--shadow:0 14px 38px rgba(105,65,25,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.announcement{background:#38281c;color:#fff4df;text-align:center;padding:9px 14px;font-size:11px;letter-spacing:1px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:15px 24px;display:flex;align-items:center;gap:25px}.brand{font:800 27px "Playfair Display",serif;color:var(--orange-dark);white-space:nowrap}.brand span{color:var(--gold)}
+.navlinks{display:flex;gap:21px;font-size:13px;color:#6f6256}.navlinks a:hover{color:var(--orange)}
+.search{margin-left:auto;position:relative;max-width:330px;flex:1}.search input{width:100%;border:1px solid var(--line);background:#fffaf5;border-radius:30px;padding:11px 15px 11px 39px;outline:none;font-size:12px}.search input:focus{border-color:var(--gold)}.search-icon{position:absolute;left:14px;top:9px;color:#9a8875;font-size:18px}
+.cart-btn,.primary{border:0;border-radius:30px;background:var(--orange);color:#fff;padding:11px 17px;font-size:12px;font-weight:800;white-space:nowrap;transition:.2s}.cart-btn:hover,.primary:hover{background:var(--orange-dark);transform:translateY(-1px)}
+.hero{max-width:1200px;margin:30px auto 48px;padding:0 24px}.hero-panel{min-height:390px;border-radius:25px;overflow:hidden;background:radial-gradient(circle at 83% 25%,rgba(255,218,151,.42),transparent 27%),linear-gradient(115deg,#39291e,#704322 60%,#a95c25);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;padding:50px 6.5%;color:white;position:relative}
+.hero-panel:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(255,239,204,.3);border-radius:50%;right:6%;top:25px;box-shadow:0 0 0 32px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025)}
+.eyebrow{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#f5d68d;font-weight:800}h1,h2,h3,p{margin-top:0}h1{font:800 clamp(39px,5vw,60px)/1.06 "Playfair Display",serif;max-width:560px;margin:16px 0}.hero-copy p{color:#f3e6d8;line-height:1.8;font-size:13px;max-width:440px;margin-bottom:24px}.hero .primary{background:#f4d58a;color:#4b321c}.hero .primary:hover{background:#fff0c9;color:#4b321c}
+.hero-art{height:285px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}.hero-art img{height:265px;width:180px;object-fit:cover;border-radius:6px;box-shadow:18px 20px 35px rgba(0,0,0,.35);transform:rotate(7deg)}.hero-art .back{height:230px;width:155px;position:absolute;transform:translate(-95px,15px) rotate(-9deg);filter:brightness(.85)}
+.section{max-width:1200px;margin:0 auto 55px;padding:0 24px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.section-head h2{font:700 29px "Playfair Display",serif;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:7px 0 0}.count{font-size:11px;color:var(--muted)}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px}.chip{border:1px solid #eadcc9;background:white;border-radius:30px;padding:9px 14px;font-size:11px;color:#6c5b4b;transition:.2s}.chip.active,.chip:hover{background:var(--orange);border-color:var(--orange);color:white}
+.book-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}.book-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px;min-width:0;transition:transform .2s,box-shadow .2s}.book-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.cover-wrap{height:205px;background:linear-gradient(145deg,#fffaf2,#f4eadb);border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.cover-wrap img{height:100%;width:100%;object-fit:contain;mix-blend-mode:multiply}.tag{position:absolute;top:8px;left:8px;background:#f7e9c7;color:#76531a;padding:5px 7px;border-radius:20px;font-size:8px;font-weight:800;z-index:1}
+.book-info{padding:12px 2px 2px}.book-info h3{font-size:12px;line-height:1.4;margin:0 0 5px;min-height:34px}.author{font-size:10px;color:var(--muted);margin-bottom:8px;min-height:14px}.rating{font-size:10px;color:#b18124;margin-bottom:8px}.price-row{display:flex;align-items:center;gap:7px;margin-bottom:11px}.price{font-size:14px;font-weight:800}.old-price{font-size:10px;color:#a99c8d;text-decoration:line-through}.add-btn{width:100%;border:1px solid #e8c58c;background:#fff9ed;color:#9b5b1e;border-radius:7px;padding:9px 5px;font-size:10px;font-weight:800}.add-btn:hover{background:var(--orange);border-color:var(--orange);color:white}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+.banner{max-width:1152px;margin:0 auto 55px;background:linear-gradient(100deg,#fff0d5,#fffaf2);border:1px solid #f1dfbd;border-radius:18px;padding:27px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px}.banner h2{font:700 24px "Playfair Display",serif;margin:0 0 7px}.banner p{font-size:12px;color:#786a59;margin:0}
+footer{background:#38281c;color:#fff2df;padding:38px 24px}.footer-inner{max-width:1152px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}footer .brand{color:white}footer .brand span{color:#e7bd62}footer p{font-size:11px;color:#d8c6b2;line-height:1.8;max-width:360px;margin:10px 0 0}.footer-note{font-size:10px;color:#c9b69f;align-self:end}
+.overlay{position:fixed;inset:0;background:rgba(30,20,12,.48);z-index:20;opacity:0;visibility:hidden;transition:.25s}.overlay.show{opacity:1;visibility:visible}.cart-drawer{position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:white;z-index:21;padding:24px;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}.cart-drawer.show{transform:translateX(0)}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}.cart-head h2{font:700 25px "Playfair Display",serif;margin:0}.close{border:0;background:#fff3e3;border-radius:50%;width:34px;height:34px;font-size:20px;color:#704322}.cart-items{overflow:auto;flex:1;padding:10px 0}.cart-item{display:grid;grid-template-columns:55px 1fr auto;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.cart-item img{width:55px;height:72px;object-fit:contain;background:#faf2e7;border-radius:5px}.cart-item h4{font-size:11px;margin:0 0 5px}.cart-item small{color:var(--muted);font-size:10px}.qty{display:flex;align-items:center;gap:8px;margin-top:7px}.qty button{width:22px;height:22px;border:1px solid var(--line);background:white;border-radius:5px}.remove{border:0;background:none;color:#b45d3c;font-size:10px;padding:4px}.cart-bottom{border-top:1px solid var(--line);padding-top:16px}.total{display:flex;justify-content:space-between;font-weight:800;margin-bottom:14px}.checkout{width:100%;border:0;background:var(--orange);color:white;padding:13px;border-radius:9px;font-weight:800}.checkout:hover{background:var(--orange-dark)}.cart-empty{text-align:center;color:var(--muted);padding:45px 10px;font-size:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#38281c;color:white;padding:11px 17px;border-radius:30px;font-size:11px;opacity:0;transition:.25s;z-index:30;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.book-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.navlinks{gap:13px}}
+@media(max-width:760px){.nav{gap:13px}.navlinks{display:none}.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-panel{grid-template-columns:1fr .7fr;padding:38px}.hero-art img{height:220px;width:150px}.hero-art .back{height:190px;width:125px}}
+@media(max-width:560px){.nav{padding:12px 15px;flex-wrap:wrap}.brand{font-size:23px}.search{order:3;flex-basis:100%;max-width:none}.cart-btn{margin-left:auto}.hero{margin:18px auto 35px;padding:0 14px}.hero-panel{display:block;padding:31px 23px;min-height:0}.hero-art{height:170px;margin-top:12px}.hero-art img{height:155px;width:105px}.hero-art .back{height:135px;width:90px}.hero-panel:after{width:210px;height:210px;right:-45px;top:185px}h1{font-size:39px}.section{padding:0 14px;margin-bottom:40px}.section-head h2{font-size:24px}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.cover-wrap{height:180px}.book-card{padding:9px}.banner{margin:0 14px 40px;padding:22px;display:block}.banner .primary{margin-top:16px}.footer-inner{display:block}.footer-note{margin-top:22px}}
+
+/* Sidebar, theme picker, wishlist and share controls */
+.theme-select{border:1px solid #eadcc9;background:#fffaf3;color:#6b4a2c;border-radius:22px;padding:9px 10px;font-size:11px;outline:none}
+.wishlist-top{border:1px solid #f0dfc8;background:#fff8ed;color:#a44f25;border-radius:25px;padding:9px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.catalog-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 13px;position:sticky;top:92px}
+.sidebar-title{font:700 17px "Playfair Display",serif;margin:0 0 13px 5px;color:#704322}
+.side-links{display:flex;flex-direction:column;gap:4px}
+.side-link{border:0;background:transparent;text-align:left;padding:10px 11px;border-radius:8px;color:#746354;font-size:12px;font-weight:600}
+.side-link:hover,.side-link.active{background:#fff0dc;color:#b9571d}
+.sidebar-divider{height:1px;background:var(--line);margin:13px 2px}
+.wishlist-filter{color:#a44f25}
+.sidebar-note{font-size:10px;line-height:1.6;color:#9a8c7c;margin:7px 8px 2px}
+.catalog-main{min-width:0}
+.catalog-toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;color:var(--muted);font-size:11px}
+.mobile-filter{display:none;border:1px solid #eadcc9;background:white;color:#9b5b1e;border-radius:20px;padding:8px 12px;font-size:11px;font-weight:700}
+.book-actions{display:flex;gap:6px}
+.add-btn{flex:1}
+.icon-action{border:1px solid #eadcc9;background:#fffaf3;color:#9b5b1e;border-radius:7px;padding:7px 9px;font-size:14px}
+.icon-action.saved{background:#fff0e9;border-color:#e9a27d;color:#d34d37}
+body[data-theme="dark"]{--paper:#211d1a;--ink:#f7eee3;--muted:#c2b2a0;--white:#302923;--line:#514337;--shadow:0 14px 38px rgba(0,0,0,.28);background:var(--paper);color:var(--ink)}
+body[data-theme="dark"] header,body[data-theme="dark"] .book-card,body[data-theme="dark"] .sidebar,body[data-theme="dark"] .cart-drawer{background:#302923;color:#f7eee3;border-color:#514337}
+body[data-theme="dark"] .search input,body[data-theme="dark"] .theme-select{background:#3b322a;color:#fff0df;border-color:#5b4b3b}
+body[data-theme="dark"] .cover-wrap{background:#40362d}
+body[data-theme="dark"] .book-info h3,body[data-theme="dark"] .sidebar-title{color:#fff0df}
+body[data-theme="dark"] .side-link{color:#dfcbb5}
+body[data-theme="dark"] .side-link.active,body[data-theme="dark"] .side-link:hover{background:#5a3d29;color:#ffd28b}
+body[data-theme="dark"] .banner{background:#3a3027;border-color:#5b4935}
+body[data-theme="dark"] .banner p,body[data-theme="dark"] .section-head p{color:#c2b2a0}
+body[data-theme="dark"] .chip,body[data-theme="dark"] .add-btn,body[data-theme="dark"] .icon-action{background:#3b322a;color:#f4d7a8;border-color:#6a543c}
+body[data-theme="dark"] .cart-item{border-color:#514337}
+body[data-theme="light"]{--paper:#fff;--line:#e9e9e9}
+body[data-theme="light"] .hero-panel{background:linear-gradient(115deg,#9a4b1c,#d9782d 60%,#edaa53)}
+body[data-theme="light"] .banner{background:#fff8ed}
+@media(max-width:900px){.catalog-layout{grid-template-columns:180px minmax(0,1fr)}.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{gap:12px}.navlinks{display:none}}
+@media(max-width:620px){
+ .nav{gap:8px}.theme-select{padding:8px 6px}.wishlist-top{padding:8px 9px}.catalog-layout{display:block}
+ .sidebar{display:none;position:relative;top:auto;margin-bottom:14px}.sidebar.open{display:block}
+ .side-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mobile-filter{display:inline-block}.catalog-toolbar{margin-bottom:12px}
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+</style>
+</head>
+<body>
+<div class="announcement">A LITTLE SOMETHING FOR EVERY READER · FREE SHIPPING ON ORDERS ABOVE ₹499</div>
+<header><nav class="nav">
+<a class="brand" href="#">Book<span>Nest.</span></a>
+<div class="navlinks"><a href="#home">Home</a><a href="#books">Explore Books</a><a href="#about">About</a></div>
+<div class="search"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search by title, author or category..." aria-label="Search books"></div>
+<select id="themeSelect" class="theme-select" aria-label="Choose website theme"><option value="warm">Warm</option><option value="light">Light</option><option value="dark">Dark</option></select>
+<button class="wishlist-top" id="showWishlist">♡ <span id="wishlistCount">0</span></button>
+<button class="cart-btn" id="openCart">Bag (<span id="cartCount">0</span>)</button>
+</nav></header>
+<main>
+<section class="hero" id="home"><div class="hero-panel">
+<div class="hero-copy"><div class="eyebrow">Your next chapter starts here</div><h1>Find stories that stay with you.</h1><p>Discover page-turning fiction, practical ideas and inspiring stories. Explore a thoughtfully selected collection for every curious mind.</p><a href="#books"><button class="primary">Explore the collection ↗</button></a></div>
+<div class="hero-art" aria-hidden="true"><img class="back" src="https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg" alt=""><img src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" alt=""></div>
+</div></section>
+<section class="section" id="books">
+<div class="section-head"><div><h2>Books worth discovering</h2><p>Explore our growing collection of reader favourites.</p></div><span id="resultCount" class="count"></span></div>
+<div class="catalog-layout">
+<aside class="sidebar" id="bookSidebar">
+  <div class="sidebar-title">Browse collection</div>
+  <div class="side-links" id="categories">
+    <button class="side-link active" data-category="All">✦ All books</button>
+    <button class="side-link" data-category="Fiction">Fiction</button>
+    <button class="side-link" data-category="Self-help">Self-help</button>
+    <button class="side-link" data-category="Finance">Finance</button>
+    <button class="side-link" data-category="Technology">Technology</button>
+    <button class="side-link" data-category="Biography">Biography</button>
+    <button class="side-link" data-category="Lifestyle">Lifestyle</button>
+    <button class="side-link" data-category="Science">Science</button>
+    <button class="side-link" data-category="Indian Writing">Indian writing</button>
+  </div>
+  <div class="sidebar-divider"></div>
+  <button class="side-link wishlist-filter" id="wishlistFilter">♡ My wishlist</button>
+  <p class="sidebar-note">Save books you love and find them here anytime.</p>
+</aside>
+<div class="catalog-main">
+  <div class="catalog-toolbar"><button id="mobileFilters" class="mobile-filter">☰ Browse categories</button><span id="viewLabel">All books</span></div>
+  <div class="book-grid" id="bookGrid"></div>
+</div>
+</div>
+</section>
+<section class="banner" id="about"><div><h2>Make room for one more story.</h2><p>Thoughtful picks, timeless stories and a little inspiration in every delivery.</p></div><a href="#books"><button class="primary">Browse all books →</button></a></section>
+</main>
+<footer><div class="footer-inner"><div><a class="brand" href="#">Book<span>Nest.</span></a><p>A little corner for big ideas, unforgettable stories and curious readers. Find your next favourite book with us.</p></div><div class="footer-note">© 2026 BookNest. Student project demo storefront.</div></div></footer>
+<div class="overlay" id="overlay"></div><aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+<div class="cart-head"><h2>Your bag</h2><button class="close" id="closeCart" aria-label="Close cart">×</button></div>
+<div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="total"><span>Subtotal</span><span id="cartTotal">₹0</span></div><button class="checkout" id="checkoutBtn">Continue to checkout</button></div>
+</aside><div class="toast" id="toast" role="status"></div>
+<script>
+// Catalogue contains 55 real published titles. Prices are sample INR list/selling prices;
+// check current publisher/retailer prices before using this as a live shop.
+const books=[
+{id:1,title:"Atomic Habits",author:"James Clear",category:"Self-help",price:399,mrp:499,rating:"4.8",isbn:"9780735211292",tag:"Bestseller"},
+{id:2,title:"The Psychology of Money",author:"Morgan Housel",category:"Finance",price:299,mrp:399,rating:"4.7",isbn:"9789390166268",tag:"Popular"},
+{id:3,title:"Ikigai",author:"Héctor García & Francesc Miralles",category:"Lifestyle",price:279,mrp:399,rating:"4.6",isbn:"9781786330895",tag:"Reader favourite"},
+{id:4,title:"The Alchemist",author:"Paulo Coelho",category:"Fiction",price:249,mrp:350,rating:"4.7",isbn:"9780062315007",tag:"Classic"},
+{id:5,title:"Rich Dad Poor Dad",author:"Robert T. Kiyosaki",category:"Finance",price:349,mrp:499,rating:"4.6",isbn:"9781612680194",tag:"Bestseller"},
+{id:6,title:"Harry Potter and the Philosopher's Stone",author:"J. K. Rowling",category:"Fiction",price:399,mrp:499,rating:"4.9",isbn:"9781408855652",tag:"Fan favourite"},
+{id:7,title:"Clean Code",author:"Robert C. Martin",category:"Technology",price:899,mrp:1199,rating:"4.7",isbn:"9780132350884",tag:"For developers"},
+{id:8,title:"Eloquent JavaScript",author:"Marijn Haverbeke",category:"Technology",price:699,mrp:899,rating:"4.5",isbn:"9781593279509",tag:"Learn to code"},
+{id:9,title:"The 5 AM Club",author:"Robin Sharma",category:"Self-help",price:329,mrp:499,rating:"4.4",isbn:"9781443456623",tag:"Popular"},
+{id:10,title:"Think Like a Monk",author:"Jay Shetty",category:"Self-help",price:349,mrp:499,rating:"4.6",isbn:"9781982134488",tag:"Mindful living"},
+{id:11,title:"The Power of Your Subconscious Mind",author:"Joseph Murphy",category:"Self-help",price:199,mrp:299,rating:"4.5",isbn:"9788194790835",tag:"Classic"},
+{id:12,title:"Deep Work",author:"Cal Newport",category:"Self-help",price:399,mrp:499,rating:"4.6",isbn:"9781455586691",tag:"Focus better"},
+{id:13,title:"The Subtle Art of Not Giving a F*ck",author:"Mark Manson",category:"Self-help",price:299,mrp:399,rating:"4.4",isbn:"9780062457714",tag:"Bestseller"},
+{id:14,title:"How to Win Friends and Influence People",author:"Dale Carnegie",category:"Self-help",price:229,mrp:350,rating:"4.7",isbn:"9780671027032",tag:"Timeless"},
+{id:15,title:"The 7 Habits of Highly Effective People",author:"Stephen R. Covey",category:"Self-help",price:399,mrp:599,rating:"4.6",isbn:"9781982137274",tag:"Essential read"},
+{id:16,title:"The Lean Startup",author:"Eric Ries",category:"Finance",price:449,mrp:599,rating:"4.4",isbn:"9780307887894",tag:"Entrepreneurship"},
+{id:17,title:"The Intelligent Investor",author:"Benjamin Graham",category:"Finance",price:599,mrp:799,rating:"4.6",isbn:"9780060555665",tag:"Investing"},
+{id:18,title:"Think and Grow Rich",author:"Napoleon Hill",category:"Finance",price:199,mrp:299,rating:"4.5",isbn:"9781585424337",tag:"Classic"},
+{id:19,title:"The Richest Man in Babylon",author:"George S. Clason",category:"Finance",price:179,mrp:250,rating:"4.6",isbn:"9780451205360",tag:"Money basics"},
+{id:20,title:"Zero to One",author:"Peter Thiel",category:"Finance",price:349,mrp:499,rating:"4.4",isbn:"9780804139298",tag:"Startups"},
+{id:21,title:"The Hobbit",author:"J. R. R. Tolkien",category:"Fiction",price:399,mrp:499,rating:"4.8",isbn:"9780547928227",tag:"Fantasy"},
+{id:22,title:"Pride and Prejudice",author:"Jane Austen",category:"Fiction",price:199,mrp:299,rating:"4.7",isbn:"9780141439518",tag:"Classic"},
+{id:23,title:"1984",author:"George Orwell",category:"Fiction",price:199,mrp:299,rating:"4.7",isbn:"9780451524935",tag:"Dystopian"},
+{id:24,title:"The Great Gatsby",author:"F. Scott Fitzgerald",category:"Fiction",price:179,mrp:250,rating:"4.4",isbn:"9780743273565",tag:"Classic"},
+{id:25,title:"To Kill a Mockingbird",author:"Harper Lee",category:"Fiction",price:249,mrp:350,rating:"4.8",isbn:"9780061120084",tag:"Award winner"},
+{id:26,title:"The Book Thief",author:"Markus Zusak",category:"Fiction",price:349,mrp:499,rating:"4.7",isbn:"9780375842207",tag:"Moving story"},
+{id:27,title:"A Man Called Ove",author:"Fredrik Backman",category:"Fiction",price:349,mrp:499,rating:"4.6",isbn:"9781476738024",tag:"Heartwarming"},
+{id:28,title:"The Silent Patient",author:"Alex Michaelides",category:"Fiction",price:299,mrp:399,rating:"4.5",isbn:"9781250301697",tag:"Thriller"},
+{id:29,title:"The Midnight Library",author:"Matt Haig",category:"Fiction",price:329,mrp:499,rating:"4.4",isbn:"9780525559474",tag:"Bestseller"},
+{id:30,title:"The Kite Runner",author:"Khaled Hosseini",category:"Fiction",price:299,mrp:399,rating:"4.7",isbn:"9781594631931",tag:"Moving story"},
+{id:31,title:"The Pragmatic Programmer",author:"David Thomas & Andrew Hunt",category:"Technology",price:799,mrp:999,rating:"4.7",isbn:"9780135957059",tag:"Developer pick"},
+{id:32,title:"Introduction to Algorithms",author:"Thomas H. Cormen et al.",category:"Technology",price:2499,mrp:2999,rating:"4.7",isbn:"9780262046305",tag:"Reference"},
+{id:33,title:"Python Crash Course",author:"Eric Matthes",category:"Technology",price:899,mrp:1199,rating:"4.7",isbn:"9781718502703",tag:"Learn Python"},
+{id:34,title:"Head First Java",author:"Kathy Sierra & Bert Bates",category:"Technology",price:899,mrp:1199,rating:"4.5",isbn:"9780596009205",tag:"Java learning"},
+{id:35,title:"The Selfish Gene",author:"Richard Dawkins",category:"Science",price:499,mrp:699,rating:"4.6",isbn:"9780198788607",tag:"Science classic"},
+{id:36,title:"A Brief History of Time",author:"Stephen Hawking",category:"Science",price:349,mrp:499,rating:"4.5",isbn:"9780553380163",tag:"Cosmos"},
+{id:37,title:"Sapiens",author:"Yuval Noah Harari",category:"Science",price:499,mrp:699,rating:"4.7",isbn:"9780062316097",tag:"Bestseller"},
+{id:38,title:"The Gene: An Intimate History",author:"Siddhartha Mukherjee",category:"Science",price:599,mrp:799,rating:"4.6",isbn:"9781476733500",tag:"Popular science"},
+{id:39,title:"Wings of Fire",author:"A. P. J. Abdul Kalam & Arun Tiwari",category:"Biography",price:199,mrp:299,rating:"4.8",isbn:"9788173711466",tag:"Inspirational"},
+{id:40,title:"Steve Jobs",author:"Walter Isaacson",category:"Biography",price:599,mrp:799,rating:"4.6",isbn:"9781451648539",tag:"Biography"},
+{id:41,title:"Becoming",author:"Michelle Obama",category:"Biography",price:499,mrp:699,rating:"4.7",isbn:"9781524763138",tag:"Memoir"},
+{id:42,title:"Long Walk to Freedom",author:"Nelson Mandela",category:"Biography",price:499,mrp:699,rating:"4.7",isbn:"9780316548182",tag:"Memoir"},
+{id:43,title:"The Story of My Experiments with Truth",author:"M. K. Gandhi",category:"Biography",price:249,mrp:399,rating:"4.5",isbn:"9780143039679",tag:"Autobiography"},
+{id:44,title:"The White Tiger",author:"Aravind Adiga",category:"Indian Writing",price:249,mrp:399,rating:"4.3",isbn:"9781416562603",tag:"Booker winner"},
+{id:45,title:"The God of Small Things",author:"Arundhati Roy",category:"Indian Writing",price:299,mrp:450,rating:"4.3",isbn:"9780812979657",tag:"Award winner"},
+{id:46,title:"The Guide",author:"R. K. Narayan",category:"Indian Writing",price:199,mrp:299,rating:"4.4",isbn:"9780143039648",tag:"Indian classic"},
+{id:47,title:"Train to Pakistan",author:"Khushwant Singh",category:"Indian Writing",price:199,mrp:299,rating:"4.5",isbn:"9780143065883",tag:"Classic"},
+{id:48,title:"The Palace of Illusions",author:"Chitra Banerjee Divakaruni",category:"Indian Writing",price:299,mrp:450,rating:"4.5",isbn:"9781400096206",tag:"Myth retelling"},
+{id:49,title:"The Namesake",author:"Jhumpa Lahiri",category:"Indian Writing",price:299,mrp:399,rating:"4.4",isbn:"9780618485222",tag:"Modern classic"},
+{id:50,title:"The Complete Works of Swami Vivekananda",author:"Swami Vivekananda",category:"Indian Writing",price:599,mrp:799,rating:"4.8",isbn:"9788175050558",tag:"Wisdom"},
+{id:51,title:"The Design of Everyday Things",author:"Don Norman",category:"Lifestyle",price:499,mrp:699,rating:"4.6",isbn:"9780465050659",tag:"Design"},
+{id:52,title:"The Art of Thinking Clearly",author:"Rolf Dobelli",category:"Lifestyle",price:299,mrp:399,rating:"4.3",isbn:"9780062219695",tag:"Clear thinking"},
+{id:53,title:"Man's Search for Meaning",author:"Viktor E. Frankl",category:"Self-help",price:249,mrp:350,rating:"4.7",isbn:"9780807014295",tag:"Meaningful read"},
+{id:54,title:"The Four Agreements",author:"Don Miguel Ruiz",category:"Self-help",price:249,mrp:350,rating:"4.6",isbn:"9781878424310",tag:"Personal growth"},
+{id:55,title:"The Secret",author:"Rhonda Byrne",category:"Lifestyle",price:299,mrp:399,rating:"4.2",isbn:"9781582701707",tag:"Popular"}
+];
+// Note: all prices and ratings above are illustrative demo data, not live retailer data.
+let activeCategory="All";
+let cart=JSON.parse(localStorage.getItem("booknest-cart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("booknest-wishlist")||"[]");
+let showingWishlist=false;
+const money=value=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(value);
+const cover=isbn=>`https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`;
+const grid=document.getElementById("bookGrid");
+function renderBooks(){
+ const term=document.getElementById("searchInput").value.trim().toLowerCase();
+ let filtered=books.filter(book=>(activeCategory==="All"||book.category===activeCategory)&&
+ [book.title,book.author,book.category].some(value=>value.toLowerCase().includes(term)));
+ if(showingWishlist) filtered=filtered.filter(book=>wishlist.includes(book.id));
+ document.getElementById("resultCount").textContent=`Showing ${filtered.length} of ${books.length} books`;
+ document.getElementById("viewLabel").textContent=showingWishlist?"My wishlist":activeCategory==="All"?"All books":activeCategory;
+ grid.innerHTML=filtered.length?filtered.map(book=>`
+ <article class="book-card"><div class="cover-wrap"><span class="tag">${book.tag}</span>
+ <img src="${cover(book.isbn)}" alt="Cover of ${book.title}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x420/f5ead9/8b4d22?text=Book+Cover'"></div>
+ <div class="book-info"><h3>${book.title}</h3><div class="author">${book.author}</div><div class="rating">★ ${book.rating} <span style="color:#a99c8d">· Reader rating</span></div>
+ <div class="price-row"><span class="price">${money(book.price)}</span><span class="old-price">${money(book.mrp)}</span></div>
+ <div class="book-actions"><button class="add-btn" onclick="addToCart(${book.id})">＋ Add to bag</button>
+ <button class="icon-action ${wishlist.includes(book.id)?"saved":""}" title="Add to wishlist" aria-label="Toggle wishlist" onclick="toggleWishlist(${book.id})">${wishlist.includes(book.id)?"♥":"♡"}</button>
+ <button class="icon-action" title="Share book" aria-label="Share book" onclick="shareBook(${book.id})">↗</button></div></div></article>`).join(""):`<div class="empty">${showingWishlist?"Your wishlist is empty. Tap ♡ on a book to save it.":"No books found. Try another title or category."}</div>`;
+}
+function saveWishlist(){localStorage.setItem("booknest-wishlist",JSON.stringify(wishlist));document.getElementById("wishlistCount").textContent=wishlist.length;renderBooks()}
+function toggleWishlist(id){wishlist=wishlist.includes(id)?wishlist.filter(item=>item!==id):[...wishlist,id];saveWishlist();showToast(wishlist.includes(id)?"Saved to your wishlist":"Removed from wishlist")}
+async function shareBook(id){
+ const book=books.find(item=>item.id===id);if(!book)return;
+ const shareData={title:book.title,text:`Check out ${book.title} by ${book.author} at BookNest — ${money(book.price)}.` ,url:location.href.split("#")[0]+"#books"};
+ try{if(navigator.share)await navigator.share(shareData);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareData.text+" "+shareData.url);showToast("Book details copied to clipboard")}else{showToast("Sharing is not supported in this browser")}}
+ catch(error){if(error.name!=="AbortError")showToast("Could not share this book")}
+}
+function saveCart(){localStorage.setItem("booknest-cart",JSON.stringify(cart));renderCart()}
+function addToCart(id){const found=cart.find(item=>item.id===id);if(found)found.qty++;else cart.push({id,qty:1});saveCart();showToast("Added to your bag")}
+function changeQty(id,amount){const item=cart.find(entry=>entry.id===id);if(!item)return;item.qty+=amount;if(item.qty<=0)cart=cart.filter(entry=>entry.id!==id);saveCart()}
+function removeItem(id){cart=cart.filter(item=>item.id!==id);saveCart()}
+function renderCart(){
+ const count=cart.reduce((sum,item)=>sum+item.qty,0);document.getElementById("cartCount").textContent=count;
+ const items=cart.map(item=>({...books.find(book=>book.id===item.id),qty:item.qty})).filter(item=>item.id);
+ document.getElementById("cartItems").innerHTML=items.length?items.map(item=>`
+ <div class="cart-item"><img src="${cover(item.isbn)}" alt=""><div><h4>${item.title}</h4><small>${money(item.price)} each</small>
+ <div class="qty"><button onclick="changeQty(${item.id},-1)" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button onclick="changeQty(${item.id},1)" aria-label="Increase quantity">+</button></div></div>
+ <button class="remove" onclick="removeItem(${item.id})">Remove</button></div>`).join(""):`<div class="cart-empty">Your bag is empty.<br><br>Find a book you’ll love.</div>`;
+ const total=items.reduce((sum,item)=>sum+item.price*item.qty,0);document.getElementById("cartTotal").textContent=money(total);
+ document.getElementById("checkoutBtn").disabled=!items.length;document.getElementById("checkoutBtn").style.opacity=items.length?"1":".5";
+}
+function toggleCart(open){document.getElementById("cartDrawer").classList.toggle("show",open);document.getElementById("overlay").classList.toggle("show",open)}
+let toastTimer;function showToast(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2100)}
+document.getElementById("searchInput").addEventListener("input",renderBooks);
+document.getElementById("categories").addEventListener("click",event=>{const button=event.target.closest("button[data-category]");if(!button)return;activeCategory=button.dataset.category;showingWishlist=false;document.querySelectorAll(".side-link[data-category]").forEach(link=>link.classList.toggle("active",link===button));renderBooks();document.getElementById("bookSidebar").classList.remove("open")});
+document.getElementById("wishlistFilter").addEventListener("click",()=>{showingWishlist=true;activeCategory="All";document.querySelectorAll(".side-link[data-category]").forEach(link=>link.classList.toggle("active",link.dataset.category==="All"));renderBooks();document.getElementById("bookSidebar").classList.remove("open")});
+document.getElementById("showWishlist").addEventListener("click",()=>{showingWishlist=true;activeCategory="All";renderBooks();document.getElementById("books").scrollIntoView({behavior:"smooth"})});
+document.getElementById("mobileFilters").addEventListener("click",()=>document.getElementById("bookSidebar").classList.toggle("open"));
+document.getElementById("themeSelect").addEventListener("change",event=>{document.body.dataset.theme=event.target.value;localStorage.setItem("booknest-theme",event.target.value)});
+const savedTheme=localStorage.getItem("booknest-theme")||"warm";document.body.dataset.theme=savedTheme;document.getElementById("themeSelect").value=savedTheme;
+document.getElementById("openCart").addEventListener("click",()=>toggleCart(true));
+document.getElementById("closeCart").addEventListener("click",()=>toggleCart(false));
+document.getElementById("overlay").addEventListener("click",()=>toggleCart(false));
+document.getElementById("checkoutBtn").addEventListener("click",()=>showToast("Demo checkout only — connect a secure payment service for real orders."));
+renderBooks();renderCart();document.getElementById("wishlistCount").textContent=wishlist.length;
+</script></body></html>
